@@ -16,3 +16,11 @@ docs/                      export-ignore
 
 src/                       export-ignore
 node_modules/              export-ignore
+
+# Not part of the GitHub zip
+.distignore                export-ignore
+.github/                   export-ignore
+.wordpress-org/            export-ignore
+composer.json              export-ignore
+composer.lock              export-ignore
+phpstan.neon.dist          export-ignore
