@@ -1,0 +1,29 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 5
+
+    # Supported PHP range (keep in step with "Requires PHP").
+    phpVersion:
+        min: 70400
+        max: 80500
+
+    paths:
+        - i-recommend-this.php
+        - admin
+        - blocks/blocks.php
+        - blocks/recommend/block.php
+        - core
+        - public
+
+    excludePaths:
+        - ./vendor
+        - ./node_modules (?)
+
+    reportUnmatchedIgnoredErrors: false
+
+    ignoreErrors:
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics

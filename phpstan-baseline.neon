@@ -1,0 +1,193 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Property Themeist_IRecommendThis_Admin_UI\:\:\$settings_component is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: admin/class-themeist-irecommendthis-admin-ui.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-themeist-irecommendthis-admin.php
+
+		-
+			message: '#^Call to function method_exists\(\) with ''Themeist…'' and ''recommend'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: blocks/recommend/block.php
+
+		-
+			message: '#^Function irecommendthis_determine_post_id\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: blocks/recommend/block.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\{0\: ''irecommendthis…'', 1\: non\-falsy\-string, 2\: non\-falsy\-string, 3\?\: ''editor\-preview''\}\) to function array_filter does not contain falsy values, the array will always stay the same\.$#'
+			identifier: arrayFilter.same
+			count: 1
+			path: blocks/recommend/block.php
+
+		-
+			message: '#^Parameter \#1 \$extra_attributes of function get_block_wrapper_attributes expects array\<string, string\>, array\<string, int\|string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: blocks/recommend/block.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: blocks/recommend/block.php
+
+		-
+			message: '#^Property WP_Block\:\:\$block_type \(WP_Block_Type\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: blocks/recommend/block.php
+
+		-
+			message: '#^Property WP_Block_Type\:\:\$name \(string\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: blocks/recommend/block.php
+
+		-
+			message: '#^Result of && is always true\.$#'
+			identifier: booleanAnd.alwaysTrue
+			count: 1
+			path: blocks/recommend/block.php
+
+		-
+			message: '#^Constant DB_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: core/class-themeist-irecommendthis-db-upgrader.php
+
+		-
+			message: '#^Method Themeist_IRecommendThis_DB_Upgrader\:\:anonymize_ip\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: core/class-themeist-irecommendthis-db-upgrader.php
+
+		-
+			message: '#^Variable \$records in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: core/class-themeist-irecommendthis-db-upgrader.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/class-themeist-irecommendthis-shortcodes.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/class-themeist-irecommendthis-shortcodes.php
+
+		-
+			message: '#^@param tag must not be named \$this\. Choose a descriptive alias, for example \$instance\.$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: core/class-themeist-irecommendthis.php
+
+		-
+			message: '#^Parameter \#1 \$new_blog_id of function switch_to_blog expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/class-themeist-irecommendthis.php
+
+		-
+			message: '#^Function dot_irecommendthis\(\) never returns void so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: core/functions.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/class-themeist-irecommendthis-public-processor.php
+
+		-
+			message: '#^Comparison operation "\>\=" between int\<70400, 80500\> and 70300 is always true\.$#'
+			identifier: greaterOrEqual.alwaysTrue
+			count: 1
+			path: public/class-themeist-irecommendthis-public-processor.php
+
+		-
+			message: '#^Default value of the parameter \#2 \$text_zero_suffix \(false\) of method Themeist_IRecommendThis_Public_Processor\:\:process_recommendation\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: public/class-themeist-irecommendthis-public-processor.php
+
+		-
+			message: '#^Default value of the parameter \#3 \$text_one_suffix \(false\) of method Themeist_IRecommendThis_Public_Processor\:\:process_recommendation\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: public/class-themeist-irecommendthis-public-processor.php
+
+		-
+			message: '#^Default value of the parameter \#4 \$text_more_suffix \(false\) of method Themeist_IRecommendThis_Public_Processor\:\:process_recommendation\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: public/class-themeist-irecommendthis-public-processor.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-themeist-irecommendthis-public-processor.php
+
+		-
+			message: '#^Default value of the parameter \#2 \$text_zero_suffix \(false\) of method Themeist_IRecommendThis_Public\:\:process_recommendation\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: public/class-themeist-irecommendthis-public.php
+
+		-
+			message: '#^Default value of the parameter \#3 \$text_one_suffix \(false\) of method Themeist_IRecommendThis_Public\:\:process_recommendation\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: public/class-themeist-irecommendthis-public.php
+
+		-
+			message: '#^Default value of the parameter \#4 \$text_more_suffix \(false\) of method Themeist_IRecommendThis_Public\:\:process_recommendation\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: public/class-themeist-irecommendthis-public.php
+
+		-
+			message: '#^Property Themeist_IRecommendThis_Public\:\:\$processor_component is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: public/class-themeist-irecommendthis-public.php
+
+		-
+			message: '#^@param tag must not be named \$this\. Choose a descriptive alias, for example \$instance\.$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: public/class-themeist-irecommendthis-widget-most-recommended.php
+
+		-
+			message: '#^Method Themeist_IRecommendThis_Widget_Most_Recommended\:\:form\(\) should return string\|null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: public/class-themeist-irecommendthis-widget-most-recommended.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-themeist-irecommendthis-widget-most-recommended.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-themeist-irecommendthis-widget-most-recommended.php

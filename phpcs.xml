@@ -2,6 +2,16 @@
 <ruleset name="CS">
     <description>I Recommend This Plugin coding standards.</description>
 
+    <!-- Warnings are reported but do not fail the run. -->
+    <config name="ignore_warnings_on_exit" value="1"/>
+
+    <!-- Only scan PHP; skip block source and generated build output. -->
+    <arg name="extensions" value="php"/>
+    <exclude-pattern>*/blocks/recommend/build/*</exclude-pattern>
+    <exclude-pattern>*/blocks/recommend/src/*</exclude-pattern>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+
     <file>i-recommend-this.php</file>
     <file>public/</file>
     <file>core/</file>
@@ -10,6 +20,13 @@
 
     <!-- Include the WordPress Coding Standards -->
     <rule ref="WordPress"/>
+
+    <!-- Check compatibility with the supported PHP range (keep in step with "Requires PHP"). -->
+    <config name="testVersion" value="7.4-"/>
+    <rule ref="PHPCompatibilityWP"/>
+
+    <!-- Minimum supported WordPress version (keep in step with "Requires at least"). -->
+    <config name="minimum_wp_version" value="6.1"/>
 
     <rule ref="Squiz.Commenting">
         <exclude name="Squiz.Commenting.FileComment.Missing" />
