@@ -3,7 +3,7 @@ Contributors: themeist, hchouhan
 Donate link: https://themeist.com/plugins/wordpress/i-recommend-this/
 Tags: like, love, post, rate, recommend
 Requires at least: 6.1
-Tested up to: 6.8
+Tested up to: 7.1
 Stable tag: 4.0.1
 Requires PHP: 7.4
 License: GPL-3.0
