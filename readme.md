@@ -37,32 +37,62 @@ For detailed information, see the following documentation:
    cd i-recommend-this
    ```
 
-3. Install dependencies:
+3. Use the Node version from `.nvmrc` (20.10.0):
+
+   ```sh
+   nvm use
+   ```
+
+4. Install dependencies:
 
    ```sh
    npm install
+   composer install
    ```
 
 ## Development Commands
 
-- Build assets:
+- Build the block:
 
   ```sh
   npm run build
   ```
 
-- Watch for changes and rebuild assets automatically:
+- Watch for changes and rebuild the block automatically:
 
   ```sh
   npm run start
   ```
 
-The build process compiles the JavaScript and CSS assets, including the Gutenberg block component. The generated files are placed in the `blocks/recommend/build/` directory.
+`npm run build` only builds the Gutenberg block. It compiles `blocks/recommend/src/` into `blocks/recommend/build/` and copies `block.json` across. The CSS in `assets/css/` and the JS in `assets/js/` are written by hand and are not built.
+
+- PHP checks (Composer scripts):
+
+  ```sh
+  composer lint            # PHP syntax check (parallel-lint)
+  composer standards:check # WordPress coding standards (phpcs)
+  composer standards:fix   # Auto-fix coding standard issues (phpcbf)
+  composer analyze         # Static analysis (phpstan)
+  ```
+
+## Running Tests
+
+- JavaScript tests (Jest, in `assets/js/test/`):
+  ```sh
+  npm run test:unit
+  ```
+- PHP tests (PHPUnit with the WordPress test suite, in `tests/php/`). Install the test suite once into an empty database, then run the tests:
+  ```sh
+  bin/install-wp-tests.sh <db-name> <db-user> <db-pass> [db-host] [wp-version]
+  composer test
+  ```
+
+Both suites run on every pull request in GitHub Actions.
 
 ## Requirements
 
-- WordPress 6.0 or higher
-- PHP 7.4 or higher
+- WordPress 6.1 or higher
+- PHP 8.2 or higher
 
 ## License
 

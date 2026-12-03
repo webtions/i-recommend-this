@@ -94,6 +94,11 @@ jQuery(
 					return false;
 				}
 
+				// Another button for the same post may already have a request running.
+				if ( this.getAllButtonsForPost( postId ).hasClass( 'processing' ) ) {
+					return false;
+				}
+
 				// Get state information - whether this is a like or unlike action.
 				const unrecommend = $link.hasClass( 'active' );
 				const suffix      = $link.find( '.irecommendthis-suffix' ).text();
@@ -154,11 +159,11 @@ jQuery(
 			 * @param {Object} $link       The jQuery button element that was clicked.
 			 */
 			processRecommendation: function ( postId, unrecommend, suffix, $link ) {
-				// Add a 'processing' class to prevent duplicate clicks.
-				$link.addClass( 'processing' );
-
 				// Get all buttons for this post for later updating (there might be multiple on the page).
 				const allButtons = this.getAllButtonsForPost( postId );
+
+				// Mark every button for this post as processing, so a click on any of them waits for this request.
+				allButtons.add( $link ).addClass( 'processing' );
 
 				// Make a single AJAX request with simpler approach.
 				$.ajax(
@@ -183,7 +188,7 @@ jQuery(
 							// Clean up processing state with a slight delay for visual feedback.
 							setTimeout(
 								function () {
-									allButtons.removeClass( 'processing' );
+									allButtons.add( $link ).removeClass( 'processing' );
 								},
 								IRecommendThis.settings.removal_delay || 250
 							);

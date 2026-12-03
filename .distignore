@@ -23,4 +23,7 @@
 /_resources
 /_tasks
 /tests
+/bin
+/phpunit.xml.dist
+/assets/js/test
 .DS_Store

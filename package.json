@@ -1,6 +1,6 @@
 {
 	"name": "i-recommend-this",
-	"version": "4.0.0",
+	"version": "4.0.2",
 	"description": "I Recommend This plugin block",
 	"author": "hchouhan",
 	"license": "GPL-2.0-or-later",
@@ -10,9 +10,11 @@
 		"build": "wp-scripts build blocks/recommend/src/index.js --output-path=blocks/recommend/build && cp -f blocks/recommend/src/block.json blocks/recommend/build/",
 		"packages-update": "wp-scripts packages-update",
 		"prestart": "echo '<?php // Silence is golden.' > blocks/recommend/build/index.php",
+		"test:unit": "wp-scripts test-unit-js",
 		"start": "wp-scripts start blocks/recommend/src/index.js --output-path=blocks/recommend/build && cp -f blocks/recommend/src/block.json blocks/recommend/build/"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^27.9.0"
+		"@wordpress/scripts": "^27.9.0",
+		"jquery": "^3.7.1"
 	}
 }

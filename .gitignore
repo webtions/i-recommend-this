@@ -63,9 +63,9 @@ local-config.php
 
 *-old.*
 
-package-lock.json
 
 # Local planning and scratch resources (not versioned)
 _resources/
 _tasks/
 
+.phpunit.result.cache
