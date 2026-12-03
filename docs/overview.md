@@ -34,6 +34,7 @@ i-recommend-this/
 │   ├── js/
 │   │   ├── irecommendthis.js             # Main frontend JS
 │   │   ├── admin-tabs.js                 # Admin tabs JS
+│   │   ├── test/                         # Jest tests for irecommendthis.js (not shipped)
 ├── blocks/                               # Block editor components
 │   ├── blocks.php                        # Block registration and editor assets
 │   ├── recommend/                        # Recommendation block
@@ -59,6 +60,8 @@ i-recommend-this/
 │   ├── class-themeist-irecommendthis-widget-most-recommended.php # Widget
 ├── languages/
 │   ├── i-recommend-this.pot              # Translation template
+├── tests/php/                            # PHPUnit tests (not shipped)
+├── bin/install-wp-tests.sh               # Installs the WordPress test suite (not shipped)
 ├── docs/                                 # These GitHub-only docs
 ├── .github/                              # Workflows and sync scripts
 ├── .wordpress-org/                       # WordPress.org banner, icon, screenshots
