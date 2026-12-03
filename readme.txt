@@ -5,7 +5,7 @@ Tags: like, love, post, rate, recommend
 Requires at least: 6.1
 Tested up to: 7.2
 Stable tag: 4.0.2
-Requires PHP: 7.4
+Requires PHP: 8.2
 License: GPL-3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -155,6 +155,7 @@ IMPORTANT: After upgrading, run "Optimize Database" in Settings > DB Tools. Upda
 == Changelog ==
 
 = 4.0.2 - (3 December 2026) =
+* Changed: Minimum PHP version is now 8.2
 * Fixed: The block no longer says it is inside a Query Loop when it is placed in a normal post
 * Fixed: Added direct file access protection to three PHP files
 * Fixed: With several like buttons for the same post on one page, a quick click on a second button no longer sends a second like

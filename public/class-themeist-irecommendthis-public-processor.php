@@ -334,22 +334,12 @@ class Themeist_IRecommendThis_Public_Processor {
 			if ( ! $cookie_exists ) {
 				$cookie_params = self::get_cookie_params( $post_id );
 
-				// Set the cookie - using modern cookie parameters where supported.
-				if ( PHP_VERSION_ID >= 70300 ) {
-					setcookie(
-						$cookie_name,
-						(string) time(),
-						$cookie_params
-					);
-				} else {
-					// Fallback for older PHP versions.
-					setcookie(
-						$cookie_name,
-						(string) time(),
-						$cookie_params['expires'],
-						$cookie_params['path']
-					);
-				}
+				// Set the cookie with the full set of cookie parameters.
+				setcookie(
+					$cookie_name,
+					(string) time(),
+					$cookie_params
+				);
 
 				// Increment the count, unless IP tracking found an earlier vote from this visitor.
 				if ( false !== $ip_vote_changed ) {

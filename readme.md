@@ -92,7 +92,7 @@ Both suites run on every pull request in GitHub Actions.
 ## Requirements
 
 - WordPress 6.1 or higher
-- PHP 7.4 or higher
+- PHP 8.2 or higher
 
 ## License
 
