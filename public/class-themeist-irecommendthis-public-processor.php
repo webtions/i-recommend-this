@@ -199,13 +199,14 @@ class Themeist_IRecommendThis_Public_Processor {
 		 */
 		do_action( 'irecommendthis_before_update_recommendation', $post_id, $recommended );
 
-		// Process IP-based tracking if enabled.
+		// Process IP-based tracking if enabled. Null means IP tracking is off.
+		$ip_vote_changed = null;
 		if ( 0 !== $enable_unique_ip ) {
-			self::process_ip_based_recommendation( $post_id, $unrecommend );
+			$ip_vote_changed = self::process_ip_based_recommendation( $post_id, $unrecommend );
 		}
 
 		// Process cookie-based recommendation and get updated count.
-		$recommended = self::process_cookie_based_recommendation( $post_id, $recommended, $unrecommend );
+		$recommended = self::process_cookie_based_recommendation( $post_id, $recommended, $unrecommend, $ip_vote_changed );
 
 		// Update the recommendation count.
 		update_post_meta( $post_id, '_recommended', $recommended );
@@ -228,6 +229,7 @@ class Themeist_IRecommendThis_Public_Processor {
 	 *
 	 * @param int    $post_id     Post ID.
 	 * @param string $unrecommend Whether this is an unrecommend action (true/false as string).
+	 * @return bool True if a vote row was added or removed, false if nothing changed.
 	 */
 	private static function process_ip_based_recommendation( $post_id, $unrecommend = 'false' ) {
 		global $wpdb;
@@ -237,7 +239,7 @@ class Themeist_IRecommendThis_Public_Processor {
 
 		// Check for unrecommend action.
 		if ( 'true' === $unrecommend ) {
-			$wpdb->query(
+			$deleted = $wpdb->query(
 				$wpdb->prepare(
 					"DELETE FROM {$wpdb->prefix}irecommendthis_votes
 					WHERE post_id = %d AND ip = %s",
@@ -254,7 +256,7 @@ class Themeist_IRecommendThis_Public_Processor {
 			 * @param string $anonymized_ip The anonymized IP.
 			 */
 			do_action( 'irecommendthis_ip_record_deleted', $post_id, $anonymized_ip );
-			return;
+			return ! empty( $deleted );
 		}
 
 		$vote_status_by_ip = $wpdb->get_var(
@@ -286,27 +288,33 @@ class Themeist_IRecommendThis_Public_Processor {
 			 * @param string $anonymized_ip The anonymized IP.
 			 */
 			do_action( 'irecommendthis_ip_record_added', $post_id, $anonymized_ip );
+			return true;
 		}
+
+		return false;
 	}
 
 	/**
 	 * Process cookie-based recommendation.
 	 *
-	 * @param int    $post_id     Post ID.
-	 * @param int    $recommended Current recommendation count.
-	 * @param string $unrecommend Whether this is an unrecommend action (true/false as string).
+	 * @param int       $post_id         Post ID.
+	 * @param int       $recommended     Current recommendation count.
+	 * @param string    $unrecommend     Whether this is an unrecommend action (true/false as string).
+	 * @param bool|null $ip_vote_changed Result of IP tracking, or null when IP tracking is off.
 	 * @return int Updated recommendation count.
 	 */
-	private static function process_cookie_based_recommendation( $post_id, $recommended, $unrecommend = 'false' ) {
+	private static function process_cookie_based_recommendation( $post_id, $recommended, $unrecommend = 'false', $ip_vote_changed = null ) {
 		$cookie_name   = 'irecommendthis_' . $post_id;
 		$cookie_exists = isset( $_COOKIE[ $cookie_name ] );
 
 		// Process unrecommend action.
 		if ( 'true' === $unrecommend ) {
-			// Case 1: User is unliking a post they previously liked.
-			if ( $cookie_exists ) {
+			// Case 1: User is unliking a post they previously liked (by cookie, or by IP when IP tracking is on).
+			if ( $cookie_exists || true === $ip_vote_changed ) {
 				// Delete the cookie (set its expiration to the past).
-				setcookie( $cookie_name, '', time() - 3600, '/' );
+				if ( $cookie_exists ) {
+					setcookie( $cookie_name, '', time() - 3600, '/' );
+				}
 
 				// Only decrement if cookie existed.
 				$recommended = max( 0, $recommended - 1 );
@@ -343,18 +351,20 @@ class Themeist_IRecommendThis_Public_Processor {
 					);
 				}
 
-				// Increment the count.
-				++$recommended;
+				// Increment the count, unless IP tracking found an earlier vote from this visitor.
+				if ( false !== $ip_vote_changed ) {
+					++$recommended;
 
-				/**
-				 * Action fired after incrementing the recommendation count.
-				 *
-				 * @since 4.0.0
-				 * @param int  $post_id      The post ID.
-				 * @param int  $recommended  The updated recommendation count.
-				 * @param bool $cookie_exists Whether the cookie existed.
-				 */
-				do_action( 'irecommendthis_count_incremented', $post_id, $recommended, $cookie_exists );
+					/**
+					 * Action fired after incrementing the recommendation count.
+					 *
+					 * @since 4.0.0
+					 * @param int  $post_id      The post ID.
+					 * @param int  $recommended  The updated recommendation count.
+					 * @param bool $cookie_exists Whether the cookie existed.
+					 */
+					do_action( 'irecommendthis_count_incremented', $post_id, $recommended, $cookie_exists );
+				}
 			} else {
 				// User is trying to like but the cookie already exists.
 				// This can happen when cookie wasn't properly cleared in a previous unlike.

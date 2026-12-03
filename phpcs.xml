@@ -11,6 +11,8 @@
     <exclude-pattern>*/blocks/recommend/src/*</exclude-pattern>
     <exclude-pattern>*/vendor/*</exclude-pattern>
     <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+    <exclude-pattern>*/bin/*</exclude-pattern>
 
     <file>i-recommend-this.php</file>
     <file>public/</file>

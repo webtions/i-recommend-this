@@ -14,13 +14,16 @@
 		"wp-coding-standards/wpcs": "^3.0",
 		"phpcompatibility/phpcompatibility-wp": "^2.1",
 		"phpstan/phpstan": "^2.1",
-		"szepeviktor/phpstan-wordpress": "^2.0"
+		"szepeviktor/phpstan-wordpress": "^2.0",
+		"phpunit/phpunit": "^9.6",
+		"yoast/phpunit-polyfills": "^4.0"
 	},
 	"scripts": {
 		"lint": "parallel-lint -p php --exclude vendor --exclude node_modules .",
 		"standards:check": "phpcs",
 		"standards:fix": "phpcbf",
-		"analyze": "phpstan analyze --memory-limit=1G"
+		"analyze": "phpstan analyze --memory-limit=1G",
+		"test": "phpunit"
 	},
 	"config": {
 		"allow-plugins": {

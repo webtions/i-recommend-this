@@ -69,3 +69,4 @@ package-lock.json
 _resources/
 _tasks/
 
+.phpunit.result.cache

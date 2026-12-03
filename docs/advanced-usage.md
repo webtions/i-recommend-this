@@ -6,28 +6,30 @@ This document covers advanced usage scenarios, including customization, GDPR com
 
 ### User Role Restrictions
 
-You can limit who can make recommendations based on user roles:
+The plugin has no hook that returns a custom error for a vote. The closest working approach is the `irecommendthis_ajax_post_id` filter. If it returns `0`, the AJAX handler cannot find the post and replies with the `invalid_post_id` error, so no vote is recorded:
 
 ```php
-add_filter( 'irecommendthis_before_ajax_process', function( $post_id, $post_data ) {
-    // Only allow logged-in users to recommend
+add_filter( 'irecommendthis_ajax_post_id', function( $post_id ) {
+    // Only allow logged-in users to recommend.
     if ( ! is_user_logged_in() ) {
-        wp_send_json_error( array( 'message' => 'Please log in to recommend posts' ) );
-        exit;
+        return 0;
     }
 
-    // Or limit to specific roles
+    // Or limit to specific roles.
     $user = wp_get_current_user();
-    if ( ! in_array( 'subscriber', $user->roles ) ) {
-        wp_send_json_error( array( 'message' => 'Only subscribers can recommend posts' ) );
-        exit;
+    if ( ! in_array( 'subscriber', (array) $user->roles, true ) ) {
+        return 0;
     }
-}, 10, 2 );
+
+    return $post_id;
+} );
 ```
+
+This only blocks the vote request. The button is still shown, and the visitor gets no custom message. To hide the button for some users, use `irecommendthis_button_html` and return an empty string.
 
 ### Storing Additional Data with Recommendations
 
-You can store additional data with each recommendation:
+You can store additional data with each recommendation. `irecommendthis_ip_record_added` only fires when "Enable IP tracking" is on. Without IP tracking, use `irecommendthis_count_incremented` (arguments: `$post_id`, `$recommended`, `$cookie_exists`).
 
 ```php
 add_action( 'irecommendthis_ip_record_added', function( $post_id, $anonymized_ip ) {
@@ -41,7 +43,7 @@ add_action( 'irecommendthis_ip_record_added', function( $post_id, $anonymized_ip
 
 ### Creating a User's Recommendation List
 
-Display a list of posts the user has recommended:
+Display a list of posts the user has recommended. The plugin sets one cookie per post, named `irecommendthis_{post_id}`:
 
 ```php
 function get_user_recommended_posts() {
@@ -164,10 +166,11 @@ For more targeted cache clearing:
 function clear_recommendation_fragment_cache( $post_id, $count, $action ) {
     if ( 'update' === $action ) {
         // For object caching systems
+        // This key and group are examples. The plugin does not use the object cache.
         $cache_key = 'irecommendthis_count_' . $post_id;
         wp_cache_delete( $cache_key, 'irecommendthis' );
 
-        // For fragment caching plugins
+        // Example only: replace with the function of your own fragment cache.
         if ( function_exists( 'clearcache_recommend_fragment' ) ) {
             clearcache_recommend_fragment( $post_id );
         }

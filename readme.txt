@@ -157,6 +157,8 @@ IMPORTANT: After upgrading, run "Optimize Database" in Settings > DB Tools. Upda
 = 4.0.2 - (3 December 2026) =
 * Fixed: The block no longer says it is inside a Query Loop when it is placed in a normal post
 * Fixed: Added direct file access protection to three PHP files
+* Fixed: With several like buttons for the same post on one page, a quick click on a second button no longer sends a second like
+* Fixed: With IP tracking on, a visitor who clears cookies can no longer like the same post twice
 * Tested up to WordPress 7.2
 
 = 4.0.1 - (10 APril 2025) =
