@@ -5,6 +5,10 @@
  * @package IRecommendThis
  */
 
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
+
 /**
  * Outputs or returns the recommendation button for a post.
  *

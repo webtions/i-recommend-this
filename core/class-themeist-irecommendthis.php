@@ -5,6 +5,14 @@
  * @package IRecommendThis
  * @subpackage Core
  */
+
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
+
+/**
+ * Main plugin class.
+ */
 class Themeist_IRecommendThis {
 
 	/**

@@ -66,6 +66,13 @@ registerBlockType( metadata, {
 		// Get context post ID if in a query loop
 		const contextPostId = context?.postId || null;
 
+		// The post editor also passes a postId context, so check for a real Query Loop parent.
+		const isInQueryLoop = useSelect(
+			( select ) =>
+				select( 'core/block-editor' ).getBlockParentsByBlockName( clientId, 'core/query' ).length > 0,
+			[ clientId ]
+		);
+
 		// Handle post ID determination when the block is inserted or settings change
 		useEffect( () => {
 			if ( useCurrentPost ) {
@@ -174,7 +181,7 @@ registerBlockType( metadata, {
 							</>
 						) }
 
-						{ contextPostId && (
+						{ isInQueryLoop && contextPostId && (
 							<Notice status="info" isDismissible={ false }>
 								This block is inside a Query Loop. Post ID: { contextPostId }
 							</Notice>

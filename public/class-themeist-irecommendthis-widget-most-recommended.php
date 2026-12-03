@@ -5,6 +5,10 @@
  * @package IRecommendThis
  */
 
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
+
 /**
  * Widget to display the most recommended posts.
  */

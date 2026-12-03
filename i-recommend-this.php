@@ -3,7 +3,7 @@
  * Plugin Name: I Recommend This
  * Plugin URI: https://themeist.com/plugins/wordpress/i-recommend-this/#utm_source=wp-plugin&utm_medium=i-recommend-this&utm_campaign=plugins-page
  * Description: This plugin allows your visitors to recommend or like your posts.
- * Version: 4.0.1
+ * Version: 4.0.2
  * Author: Themeist
  * Author URI: https://themeist.com/
  * Author Email: support@themeist.com/
@@ -24,7 +24,7 @@ if ( class_exists( 'Themeist_IRecommendThis' ) ) {
 	return;
 }
 
-define( 'THEMEIST_IRT_VERSION', '4.0.1' );
+define( 'THEMEIST_IRT_VERSION', '4.0.2' );
 define( 'THEMEIST_IRT_DB_VERSION', '3.0.0' );
 
 // Require includes.
